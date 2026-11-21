@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Why Safe Exam Browser Refuses Linux Support (And Why Their Excuses Don't Hold Up)</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #58a6ff;
+      --danger: #f85149;
+      --code-bg: #1f242c;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.7;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 5rem;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 2rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .tag {
+      display: inline-block;
+      background: rgba(248, 81, 73, 0.15);
+      color: var(--danger);
+      border: 1px solid rgba(248, 81, 73, 0.4);
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      line-height: 1.25;
+      margin: 0 0 1rem;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 1.1rem;
+      margin: 0;
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      margin-top: 2.5rem;
+      margin-bottom: 0.75rem;
+      color: #ffffff;
+    }
+
+    p {
+      margin: 0 0 1.25rem;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    code {
+      background-color: var(--code-bg);
+      padding: 0.2rem 0.45rem;
+      border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9em;
+      color: #79c0ff;
+    }
+
+    .quote-box {
+      background-color: var(--surface);
+      border-left: 4px solid var(--danger);
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 1.25rem 1.5rem;
+      border-radius: 0 8px 8px 0;
+      margin: 1.75rem 0;
+    }
+
+    .quote-meta {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .quote-text {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      color: #ffa198;
+      margin: 0;
+      white-space: pre-line;
+    }
+
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.25rem 1.5rem;
+      margin: 1.5rem 0;
+    }
+
+    .card h3 {
+      margin-top: 0;
+      font-size: 1.1rem;
+      color: var(--accent);
+    }
+
+    ul {
+      padding-left: 1.35rem;
+      margin-bottom: 1.5rem;
+    }
+
+    li {
+      margin-bottom: 0.65rem;
+    }
+
+    footer {
+      margin-top: 4rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="tag">Open Source &bull; Linux &bull; Education Tech</span>
+      <h1>Why Safe Exam Browser Refuses Linux Support (And Why Their Technical Excuses Don't Hold Up)</h1>
+      <p class="subtitle">
+        A closer look at the hostility toward Linux contributors on the official SEB repository, and why modern Wayland compositors like <code>cage</code> debunk the "Linux can't be locked down" myth.
+      </p>
+    </header>
+
+    <main>
+      <p>
+        Every semester, thousands of computer science and engineering students running Linux are forced to dual-boot Windows or borrow institutional laptops just to run <strong>Safe Exam Browser (SEB)</strong>—an open-source exam client maintained under the <code>SafeExamBrowser</code> GitHub organization.
+      </p>
+      <p>
+        Despite being licensed under the Mozilla Public License (MPL 2.0), attempts by the community to contribute Linux support are not merely declined—they are met with outright hostility.
+      </p>
+
+      <div class="quote-box">
+        <div class="quote-meta">@danschlet &bull; Member of SafeExamBrowser organization</div>
+        <p class="quote-text">"Don't post ridiculous PR like this. It will get you immediately banned for life from the SEB organization.
+We don't have f time for nonsense. fafo"</p>
+      </div>
+
+      <p>
+        For an open-source project funded by public universities and used in higher education worldwide, threatening contributors with lifetime bans and profanity over a Linux Pull Request raises serious questions—especially when their technical justification for rejecting Linux is outdated.
+      </p>
+
+      <h2>1. The "Linux Cannot Be Secured" Myth</h2>
+      <p>
+        The standard excuse for avoiding Linux (and Android, which runs on the Linux kernel) is that an open operating system cannot be locked down against cheating, unlike Windows, macOS, or iPadOS.
+      </p>
+      <p>
+        That argument ignores modern Linux display architecture. With a dedicated Wayland kiosk compositor like <strong>Cage</strong> (built on <code>wlroots</code> and <code>libseat</code>):
+      </p>
+
+      <div class="card">
+        <h3>What <code>cage</code> already solves out of the box</h3>
+        <ul>
+          <li><strong>Single-application kiosk isolation:</strong> Runs exactly one fullscreen window with no desktop shell, application launcher, or window switching.</li>
+          <li><strong>DRM/KMS session ownership:</strong> Takes direct control over graphics and input devices via <code>libseat</code>.</li>
+          <li><strong>VT-switching prevention:</strong> Blocks switching to virtual terminals (<code>Ctrl+Alt+F1..F12</code>) and intercepts system shortcuts at the compositor level.</li>
+          <li><strong>Distro-agnostic execution:</strong> Works consistently across major Linux distributions without relying on a specific desktop environment like GNOME or KDE.</li>
+        </ul>
+      </div>
+
+      <h2>2. The Double Standard on Windows &amp; macOS</h2>
+      <p>
+        Pretending that Windows or macOS offer absolute security while Linux is uniquely vulnerable doesn't match reality:
+      </p>
+      <ul>
+        <li><strong>Local physical access always wins:</strong> Anyone with local administrative/<code>SYSTEM</code> access on Windows or root access on macOS has full kernel-level control over their hardware.</li>
+        <li><strong>Forced crashes exist on Windows too:</strong> Triggering a manual kernel crash (<code>MANUALLY_INITIATED_CRASH</code>) immediately terminates the Windows session—just like any hard reset on any OS.</li>
+        <li><strong>Security is always a deterrent, not perfection:</strong> Exam clients raise the bar for standard users while relying on server-side logs and proctoring to detect disconnects. A locked-down Linux Wayland kiosk achieves the exact same practical threat model.</li>
+      </ul>
+
+      <h2>3. The Real Reason: Budget and Unwillingness, Not Tech</h2>
+      <p>
+        The refusal to support Linux isn't because engineers haven't solved kiosk mode on Linux. It comes down to two non-technical realities:
+      </p>
+      <ul>
+        <li><strong>Cryptographic lock-in:</strong> Exam platforms verify the official <em>Browser Exam Key</em> (BEK) hash. Even though SEB is open-source, community builds are rejected by exam servers unless the maintainers sign and bless the release.</li>
+        <li><strong>Zero desire to maintain it:</strong> Supporting Linux means triaging bug reports across different GPU drivers and distributions—work the core team refuses to take on without dedicated institutional funding.</li>
+      </ul>
+      <p>
+        Saying <em>"we don't have the resources to maintain a Linux client"</em> is a completely valid engineering stance. Telling community contributors to <em>"fafo"</em> and threatening lifetime bans is not.
+      </p>
+    </main>
+
+    <footer>
+      <p>
+        Published via GitHub Pages &bull; Reference: <a href="https://github.com" target="_blank" rel="noopener noreferrer">://github.com</a>
+      </p>
+    </footer>
+  </div>
+</body>
+</html>
